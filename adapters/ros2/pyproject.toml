@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "embodiment-ros2"
+version = "0.1.0"
+description = "Hardware-neutral ros2_control plugin for Embodiment Gateway"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+dependencies = ["embodiment-gateway>=0.1,<1"]
+
+[project.optional-dependencies]
+# rclpy and the ROS 2 message packages are distributed by a ROS 2 installation,
+# not PyPI. This extra records the explicit opt-in; install ROS 2 separately.
+hardware = []
+
+[project.scripts]
+embodiment-ros2 = "embodiment_ros2.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
